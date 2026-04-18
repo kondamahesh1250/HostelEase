@@ -29,6 +29,7 @@ export default function RoomList() {
       API.get("/rooms").then((res) => {
         setRooms(res.data);
       });
+      console.log(rooms)
     } catch (error) {
       console.log(error);
     }

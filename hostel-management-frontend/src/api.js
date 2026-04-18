@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://hostel-management-system-ezfj.onrender.com/api",
+  baseURL: "https://hostelease-r56o.onrender.com/api",
 });
 
 API.interceptors.request.use((req) => {
