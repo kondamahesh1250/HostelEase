@@ -1,13 +1,22 @@
 import { useState, useEffect } from "react";
 import API from "../api";
 import "../App.css";
+import { ClipLoader } from "react-spinners";
 
 export default function AdminBookings() {
+  const [loading, setLoading] = useState(false);
   const [bookings, setBookings] = useState([]);
 
   const fetchBookings = async () => {
-    const res = await API.get("/admin/bookings");
-    setBookings(res.data);
+    try {
+      setLoading(true);
+      const res = await API.get("/admin/bookings");
+      setBookings(res.data);
+    } catch (err) {
+      console.error("Error fetching bookings:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -15,8 +24,12 @@ export default function AdminBookings() {
   }, []);
 
   const approveBooking = async (id) => {
-    await API.post(`/admin/bookings/approve/${id}`);
-    fetchBookings();
+    try {
+      await API.post(`/admin/bookings/approve/${id}`);
+      fetchBookings();
+    } catch (err) {
+      console.error("Error approving booking:", err);
+    }
   };
 
   return (
@@ -24,7 +37,20 @@ export default function AdminBookings() {
       <div className="adminbookings-card">
         <h2 className="adminbookings-title">Manage Bookings</h2>
 
-        {bookings.length === 0 ? (
+        {loading ? (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+            }}
+          >
+            <ClipLoader size={20} color="#38b14a" />
+            <p>Loading bookings...</p>
+          </div>
+        ) : bookings.length === 0 ? (
           <p className="no-data">No bookings available</p>
         ) : (
           <div className="table-responsive">
@@ -81,7 +107,9 @@ export default function AdminBookings() {
                         >
                           Approve
                         </button>
-                      ) : <p style={{textAlign:"center"}}>-</p>}
+                      ) : (
+                        <p style={{ textAlign: "center" }}>-</p>
+                      )}
                     </td>
                   </tr>
                 ))}

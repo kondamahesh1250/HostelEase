@@ -720,6 +720,7 @@ ul li {
   background-color: #fff;
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-in-out;
 }
 
 .admin-hostel-info h2 {
@@ -961,7 +962,7 @@ ul li {
 /* Table container */
 .adminrooms-table-container {
   margin-top: 20px;
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 /* Table styling */
@@ -1150,7 +1151,7 @@ ul li {
 .adminusers-table-container {
   border-radius: 15px;
   padding: 20px;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 .adminusers-table {
@@ -1237,7 +1238,7 @@ ul li {
 /* Table */
 .table-responsive {
   width: 100%;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 .booking-table {
@@ -1303,7 +1304,7 @@ ul li {
   background-color: #0056b3;
 }
 
-/* ✅ Responsive Design */
+/* Responsive Design */
 @media (max-width: 992px) {
   .adminbookings-card {
     padding: 20px;
@@ -1393,7 +1394,7 @@ ul li {
 /* Table container */
 .table-responsive {
   width: 100%;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 /* Table styling */
@@ -1868,7 +1869,7 @@ ul li {
   backdrop-filter: blur(12px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   animation: fadeIn 0.8s ease-in-out;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 /* Title */
@@ -1974,7 +1975,7 @@ ul li {
   font-size: 18px;
 }
 
-/* ✅ Responsive Styles */
+/* Responsive Styles */
 @media (max-width: 992px) {
   .userbookings-container {
     width: 95%;
@@ -2105,10 +2106,9 @@ ul li {
 
 .complaint-table-container {
   margin-top: 50px;
-  width: 90%;
-  overflow-x: auto;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
+  overflow: hidden;
+  /* margin: 0 auto; */
   animation: fadeIn 0.8s ease-in-out;
 }
 

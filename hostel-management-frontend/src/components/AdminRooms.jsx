@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import API from "../api";
 import "../App.css";
+import { ClipLoader } from "react-spinners";
 
 export default function AdminRooms() {
+  const [loading, setLoading] = useState(true);
   const [rooms, setRooms] = useState([]);
   const [roomNo, setRoomNo] = useState("");
   const [roomImage, setRoomImage] = useState("");
@@ -19,8 +21,15 @@ export default function AdminRooms() {
   const [editFee, setEditFee] = useState(0);
 
   const fetchRooms = async () => {
-    const res = await API.get("/rooms");
-    setRooms(res.data);
+    try {
+      setLoading(true);
+      const res = await API.get("/rooms");
+      setRooms(res.data);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -30,29 +39,39 @@ export default function AdminRooms() {
   const addRoom = async () => {
     if (!roomNo || fee <= 0 || capacity <= 0)
       return alert("Please fill valid details");
-    await API.post("/admin/rooms/add", {
-      roomNo,
-      capacity,
-      feePerMonth: fee,
-      occupied: 0,
-      type,
-      floor,
-      roomImage,
-      status: "available",
-    });
-    fetchRooms();
-    setRoomNo("");
-    setCapacity(1);
-    setRoomImage("");
-    setType("");
-    setFloor("");
-    setFee(0);
+    try {
+      await API.post("/admin/rooms/add", {
+        roomNo,
+        capacity,
+        feePerMonth: fee,
+        occupied: 0,
+        type,
+        floor,
+        roomImage,
+        status: "available",
+      });
+      fetchRooms();
+      setRoomNo("");
+      setCapacity(1);
+      setRoomImage("");
+      setType("");
+      setFloor("");
+      setFee(0);
+      alert("Room added successfully!");
+    } catch (err) {
+      alert("Failed to add room. Please try again.");
+    }
   };
 
   const deleteRoom = async (id) => {
     if (window.confirm("Are you sure you want to delete this room?")) {
-      await API.delete(`/admin/rooms/delete/${id}`);
-      fetchRooms();
+      try {
+        await API.delete(`/admin/rooms/delete/${id}`);
+        fetchRooms();
+        alert("Room deleted successfully!");
+      } catch (err) {
+        alert("Failed to delete room. Please try again.");
+      }
     }
   };
 
@@ -73,16 +92,24 @@ export default function AdminRooms() {
   const saveEdit = async (id) => {
     if (!editRoomNo || editCapacity <= 0 || editFee <= 0)
       return alert("Enter valid details");
-    await API.put(`/admin/rooms/update/${id}`, {
-      roomNo: editRoomNo,
-      capacity: editCapacity,
-      feePerMonth: editFee,
-      type: editRoomType,
-      floor: editRoomFloor,
-      roomImage: editRoomImage,
-    });
-    setEditingRoomId(null);
-    fetchRooms();
+    try {
+      setLoading(true);
+      await API.put(`/admin/rooms/update/${id}`, {
+        roomNo: editRoomNo,
+        capacity: editCapacity,
+        feePerMonth: editFee,
+        type: editRoomType,
+        floor: editRoomFloor,
+        roomImage: editRoomImage,
+      });
+      setEditingRoomId(null);
+      alert("Room updated successfully!");
+      fetchRooms();
+    } catch (err) {
+      alert("Failed to update room. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -159,7 +186,20 @@ export default function AdminRooms() {
         </button>
         <h3 className="adminrooms-subtitle">Room List</h3>
         <div className="adminrooms-table-container">
-          {rooms.length === 0 ? (
+          {loading ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+              }}
+            >
+              <ClipLoader size={30} color="#38b14a" />
+              <p>Loading rooms...</p>
+            </div>
+          ) : rooms.length === 0 ? (
             <p className="no-data">No rooms available</p>
           ) : (
             <table className="adminrooms-table">
@@ -196,24 +236,20 @@ export default function AdminRooms() {
                         </td>
                         <td>
                           <select
-                            name="type"
                             value={editRoomType}
                             onChange={(e) => setEditRoomType(e.target.value)}
                             className="adminrooms-input"
                           >
-                            <option value="select">Select</option>
                             <option value="single">Single</option>
                             <option value="double">Double</option>
                           </select>
                         </td>
                         <td>
                           <select
-                            name="floor"
                             value={editRoomFloor}
                             onChange={(e) => setEditRoomFloor(e.target.value)}
                             className="adminrooms-input"
                           >
-                            <option value="select">Select</option>
                             <option value="ground-floor">Ground Floor</option>
                             <option value="first-floor">First Floor</option>
                             <option value="second-floor">Second Floor</option>
@@ -245,7 +281,6 @@ export default function AdminRooms() {
                             💾 Save
                           </button>
                           <br />
-                          <br />
                           <button
                             className="delete-btn cancel-btn"
                             onClick={cancelEdit}
@@ -257,7 +292,7 @@ export default function AdminRooms() {
                     ) : (
                       <>
                         <td>
-                          <img src={r.roomImage} alt="Image" width={100} />
+                          <img src={r.roomImage} alt="Room" width={100} />
                         </td>
                         <td>{r.roomNo}</td>
                         <td>{r.type}</td>

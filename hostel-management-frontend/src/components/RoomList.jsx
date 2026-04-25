@@ -3,8 +3,10 @@ import API from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import "../App.css";
 import { AuthContext } from "./AuthContext";
+import Loader from "./Loader";
 
 export default function RoomList() {
+  const [loading, setLoading] = useState(false);
   const [rooms, setRooms] = useState([]);
   const [bookings, setBookings] = useState([]);
   const { token, role } = useContext(AuthContext);
@@ -22,17 +24,22 @@ export default function RoomList() {
 
   useEffect(() => {
     fetchBookings();
-  }, []);
+  }, [token]);
 
   useEffect(() => {
-    try {
-      API.get("/rooms").then((res) => {
+    const fetchRooms = async () => {
+      try {
+        setLoading(true);
+        const res = await API.get("/rooms");
         setRooms(res.data);
-      });
-      console.log(rooms)
-    } catch (error) {
-      console.log(error);
-    }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchRooms();
   }, []);
 
   const handleBook = (id) => {
@@ -49,12 +56,11 @@ export default function RoomList() {
     <div className="roomlist-container">
       <h2 className="roomlist-title">Available Rooms</h2>
       <div className="roomlist-grid">
-        {rooms.length === 0 ? (
-          <p className="no-data">No rooms available</p>
-        ) : (
+        {loading ? (
+            <Loader title={"Loading..."}/>
+        ) : rooms.length > 0 ? (
           rooms.map((r) => {
-            const booking = bookings.find((b) => b.room.id === r.id);
-
+            const booking = bookings.find((b) => b.room?.id === r.id);
             return (
               <div key={r.id} className="room-card">
                 <div style={{ textAlign: "center" }}>
@@ -179,6 +185,8 @@ export default function RoomList() {
               </div>
             );
           })
+        ) : (
+          <p className="no-data">No rooms available</p>
         )}
       </div>
     </div>

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import API from "../api";
+import { ClipLoader } from "react-spinners";
 
 export default function AdminHostelInfo() {
+  const [loading, setLoading] = useState(false);
   const [type, setType] = useState("food");
   const [meal, setMeal] = useState("");
   const [menu, setMenu] = useState("");
@@ -10,15 +12,20 @@ export default function AdminHostelInfo() {
   const [data, setData] = useState("");
   const [items, setItems] = useState([]);
 
-  const fetchItems = () => {
-    API.get(`/admin/hostel-info/${type}`)
-      .then((res) => setItems(res.data))
-      .catch((err) => console.log(err));
+  const fetchItems = async () => {
+    try {
+      setLoading(true);
+      const res = await API.get(`/admin/hostel-info/${type}`);
+      setItems(res.data);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
     fetchItems();
-
     setMeal("");
     setMenu("");
     setTimings("");
@@ -110,11 +117,24 @@ export default function AdminHostelInfo() {
             />
           </div>
         )}
-
         <button onClick={handleAdd}>Add</button>
+
         <h3 className="existing-title">Existing Items</h3>
         <ul className="existing-list">
-          {items.length > 0 ? (
+          {loading ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+              }}
+            >
+              <ClipLoader size={20} color="#38b14a" />
+              <p>Loading...</p>
+            </div>
+          ) : items.length > 0 ? (
             items.map((item) => (
               <li key={item.id} className="existing-item">
                 <span className="item-text">

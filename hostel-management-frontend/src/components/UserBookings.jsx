@@ -1,13 +1,22 @@
 import { useEffect, useState } from "react";
 import API from "../api";
 import "../App.css";
+import { ClipLoader } from "react-spinners";
 
 export default function UserBookings() {
+  const [loading, setLoading] = useState(false);
   const [bookings, setBookings] = useState([]);
 
   const fetchBookings = async () => {
-    const res = await API.get("/bookings/my");
-    setBookings(res.data);
+    try {
+      setLoading(true);
+      const res = await API.get("/bookings/my");
+      setBookings(res.data);
+    } catch (error) {
+      console.error("Error fetching bookings:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -15,17 +24,34 @@ export default function UserBookings() {
   }, []);
 
   const payBooking = async (id) => {
-    await API.put(`/bookings/pay/${id}`);
-    alert("Payment successful!");
-    fetchBookings();
+    try {
+      await API.put(`/bookings/pay/${id}`);
+      alert("Payment successful!");
+      fetchBookings();
+    } catch (error) {
+      console.error("Error processing payment:", error);
+      alert("Payment failed. Please try again.");
+    }
   };
 
   return (
     <div className="userbookings-page">
       <div className="userbookings-container">
         <h2 className="userbookings-title">My Bookings</h2>
-
-        {bookings.length === 0 ? (
+        {loading ? (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+            }}
+          >
+            <ClipLoader size={20} color="#38b14a" />
+            <p>Loading bookings...</p>
+          </div>
+        ) : bookings.length === 0 ? (
           <p className="no-data">No bookings found</p>
         ) : (
           <table className="userbookings-table">

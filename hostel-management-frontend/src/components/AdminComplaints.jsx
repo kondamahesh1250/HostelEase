@@ -1,13 +1,22 @@
 import { useEffect, useState } from "react";
 import API from "../api";
 import "../App.css";
+import { ClipLoader } from "react-spinners";
 
 export default function AdminComplaints() {
+  const [loading, setLoading] = useState(false);
   const [complaints, setComplaints] = useState([]);
 
   const fetchComplaints = async () => {
-    const res = await API.get("/admin/complaints");
-    setComplaints(res.data);
+    try {
+      setLoading(true);
+      const res = await API.get("/admin/complaints");
+      setComplaints(res.data);
+    } catch (err) {
+      console.error("Error fetching complaints:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -15,8 +24,12 @@ export default function AdminComplaints() {
   }, []);
 
   const resolveComplaint = async (id) => {
-    await API.put(`/admin/complaints/resolve/${id}`);
-    fetchComplaints();
+    try {
+      await API.put(`/admin/complaints/resolve/${id}`);
+      fetchComplaints();
+    } catch (err) {
+      console.error("Error resolving complaint:", err);
+    }
   };
 
   return (
@@ -24,7 +37,20 @@ export default function AdminComplaints() {
       <div className="admincomplaints-card">
         <h2 className="admincomplaints-title">Manage Complaints</h2>
 
-        {complaints.length === 0 ? (
+        {loading ? (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+            }}
+          >
+            <ClipLoader size={20} color="#38b14a" />
+            <p>Loading complaints...</p>
+          </div>
+        ) : complaints.length === 0 ? (
           <p className="no-data">No complaints available</p>
         ) : (
           <div className="table-responsive">

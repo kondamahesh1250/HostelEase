@@ -1,18 +1,22 @@
 import { useState, useEffect, useContext } from "react";
 import API from "../api";
 import "../App.css";
+import { ClipLoader } from "react-spinners";
 
 export default function ComplaintForm() {
+  const [loading, setLoading] = useState(false);
   const [description, setDescription] = useState("");
   const [complaints, setComplaints] = useState([]);
 
-  // Fetch complaints for current user
   const fetchComplaints = async () => {
     try {
+      setLoading(true);
       const res = await API.get("/complaints/my");
       setComplaints(res.data);
     } catch (err) {
       console.error("Error fetching complaints:", err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -33,7 +37,7 @@ export default function ComplaintForm() {
 
       alert("Complaint submitted!");
       setDescription("");
-      fetchComplaints(); // Refresh table after submission
+      fetchComplaints();
     } catch (err) {
       console.error("Error submitting complaint:", err);
       alert("Failed to submit complaint.");
@@ -58,38 +62,45 @@ export default function ComplaintForm() {
       {/* Complaints Table */}
       <div className="complaint-table-container">
         <h2 className="complaint-title">My Complaints</h2>
-        <table className="complaint-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Description</th>
-              <th>Status</th>
-              <th>Submitted On</th>
-            </tr>
-          </thead>
-          <tbody>
-            {complaints.length === 0 ? (
+        {loading ? (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+            }}
+          >
+            <ClipLoader size={20} color="#38b14a" />
+            <p>Loading complaints...</p>
+          </div>
+        ) : complaints.length === 0 ? (
+            <p className="no-data">
+              No complaints submitted.
+            </p>
+        ) : (
+          <table className="complaint-table">
+            <thead>
               <tr>
-                <td
-                  className="no-data"
-                  colSpan="4"
-                  style={{ textAlign: "center" }}
-                >
-                  No complaints submitted.
-                </td>
+                <th>ID</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Submitted On</th>
               </tr>
-            ) : (
-              complaints.map((c) => (
+            </thead>
+            <tbody>
+              {complaints.map((c) => (
                 <tr key={c.id}>
                   <td>{c.id}</td>
                   <td>{c.description}</td>
                   <td>{c.status}</td>
                   <td>{c.dateSubmitted}</td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
   );
