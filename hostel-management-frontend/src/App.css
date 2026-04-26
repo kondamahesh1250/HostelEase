@@ -117,7 +117,9 @@
   border-radius: 12px;
   padding: 25px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .feature-card:hover {
@@ -277,6 +279,7 @@
 
   .navbar-links.active,
   .navbar-buttons.active {
+    margin-top: 10px;
     max-height: 400px;
     opacity: 1;
   }
@@ -288,7 +291,8 @@
   }
 
   .navbar-buttons {
-    border-top: 1px solid #ddd;
+    border-top: 2px solid #ddd;
+    padding-top: 15px;
   }
 
   .btn {
@@ -375,6 +379,25 @@ ul {
 ul li {
   margin-bottom: 8px;
   font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    padding: 20px;
+  }
+
+  .about-title {
+    font-size: 24px;
+  }
+
+  .about-section h2 {
+    font-size: 20px;
+  }
+
+  .about-section p,
+  ul li {
+    font-size: 14px;
+  }
 }
 
 /* Contact US */
@@ -470,7 +493,9 @@ ul li {
   color: white;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.3s, transform 0.2s;
+  transition:
+    background 0.3s,
+    transform 0.2s;
 }
 
 .contact-form button:hover {
@@ -540,7 +565,9 @@ ul li {
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s;
+  transition:
+    background 0.3s ease,
+    transform 0.2s;
 }
 
 .login-button:hover {
@@ -603,7 +630,9 @@ ul li {
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s;
+  transition:
+    background 0.3s ease,
+    transform 0.2s;
 }
 
 .register-button:hover {
@@ -620,7 +649,6 @@ ul li {
   align-items: center;
   background: linear-gradient(135deg, #1d2671, #c33764);
   padding: 20px;
-  box-sizing: border-box;
 }
 
 /* Main card */
@@ -798,7 +826,9 @@ ul li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .existing-item:hover {
@@ -816,7 +846,7 @@ ul li {
 
 /* Delete button */
 .delete-btn {
-  background-color: #e74c3c!important;
+  background-color: #e74c3c !important;
   padding: 6px 12px;
   border: none;
   color: white;
@@ -827,7 +857,7 @@ ul li {
 }
 
 .delete-btn:hover {
-  background-color: #c0392b!important;
+  background-color: #c0392b !important;
 }
 
 /* Empty state */
@@ -869,6 +899,10 @@ ul li {
   .delete-btn {
     width: 100%;
     margin-top: 8px;
+  }
+
+  .existing-list {
+    padding-left: 0px;
   }
 }
 
@@ -951,7 +985,9 @@ ul li {
   padding: 12px 20px;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s;
+  transition:
+    background 0.3s ease,
+    transform 0.2s;
 }
 
 .adminrooms-button:hover {
@@ -1074,6 +1110,11 @@ ul li {
     padding: 8px;
     font-size: 14px;
   }
+
+  .room-actions {
+    display: flex;
+    gap: 6px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1098,6 +1139,11 @@ ul li {
     display: block;
     overflow-x: auto;
   }
+
+  .room-actions {
+    display: flex;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1111,6 +1157,12 @@ ul li {
 
   .adminrooms-button {
     width: 100%;
+  }
+
+  .room-actions {
+    display: flex;
+    /* flex-direction: column; */
+    gap: 8px;
   }
 }
 
@@ -1358,6 +1410,10 @@ ul li {
     font-size: 12px;
     padding: 4px 8px;
   }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
 }
 
 /* Admin Complaints */
@@ -1453,7 +1509,6 @@ ul li {
   background-color: #0056b3;
 }
 
-/* ✅ Responsive Adjustments */
 @media (max-width: 992px) {
   .admincomplaints-card {
     padding: 30px 25px;
@@ -1518,6 +1573,10 @@ ul li {
     font-size: 11px;
     padding: 4px 7px;
   }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
 }
 
 /* Room List */
@@ -1557,7 +1616,9 @@ ul li {
   padding: 30px;
   border-radius: 15px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
   animation: fadeIn 0.8s ease-in-out;
 }
 
@@ -1569,7 +1630,7 @@ ul li {
 /* Book button */
 .book-btn {
   display: inline-block;
-  width: 103px;
+  width: 100px;
   margin-top: 10px;
   background: #2a9d8f;
   color: white;
@@ -1577,7 +1638,9 @@ ul li {
   border-radius: 10px;
   text-decoration: none;
   font-weight: 500;
-  transition: background 0.3s, transform 0.2s;
+  transition:
+    background 0.3s,
+    transform 0.2s;
 }
 
 .book-btn:hover {
@@ -1591,6 +1654,21 @@ ul li {
   font-style: italic;
   text-align: center;
   grid-column: 1/-1;
+}
+
+@media (max-width: 480px) {
+  .roomlist-container {
+    padding: 30px 15px;
+  }
+
+  .room-card {
+    padding: 20px;
+  }
+
+  .book-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
 }
 
 /* Booking Form */
@@ -1667,7 +1745,9 @@ ul li {
   border-radius: 10px;
   cursor: pointer;
   font-weight: 500;
-  transition: background 0.3s, transform 0.2s;
+  transition:
+    background 0.3s,
+    transform 0.2s;
   width: 100%;
 }
 
@@ -1731,7 +1811,7 @@ ul li {
 /* Card container */
 .user-card {
   background: #f8f9fc;
-  padding: 40px 60px;
+  padding: 40px 30px;
   border-radius: 20px;
   text-align: center;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
@@ -1750,10 +1830,11 @@ ul li {
 
 /* Menu list */
 .user-menu {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
+  gap: 30px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -1761,6 +1842,7 @@ ul li {
 
 /* Menu links */
 .user-link {
+  width: 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1768,12 +1850,10 @@ ul li {
   background: #5b86e5;
   color: #fff;
   text-decoration: none;
-  padding: 25px 40px;
-  border-radius: 12px;
+  padding: 16px 10px;
+  border-radius: 10px;
   font-size: 17px;
   font-weight: 500;
-  width: 200px;
-  height: 160px;
   transition: all 0.3s ease;
   box-shadow: 0 5px 15px rgba(91, 134, 229, 0.3);
 }
@@ -1783,7 +1863,6 @@ ul li {
   transform: translateY(-3px);
 }
 
-/* ✅ Responsive Design */
 @media (max-width: 992px) {
   .user-card {
     padding: 40px;
@@ -1837,7 +1916,7 @@ ul li {
   }
 
   .user-link {
-    width: 90%;
+    /* width: 100px; */
     height: 120px;
     font-size: 14px;
   }

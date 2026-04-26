@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function AdminUsers() {
   const [loading, setLoading] = useState(false);
@@ -15,6 +16,7 @@ export default function AdminUsers() {
       setUsers(users);
     } catch (err) {
       console.error("Error fetching users:", err);
+      toast.error("Failed to fetch users. Please try again later.");
     } finally {
       setLoading(false);
     }

@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "../App.css";
 import { AuthContext } from "./AuthContext";
 import Loader from "./Loader";
+import { toast } from "react-toastify";
 
 export default function RoomList() {
   const [loading, setLoading] = useState(false);
@@ -19,6 +20,7 @@ export default function RoomList() {
       setBookings(res.data);
     } catch (error) {
       console.log(error);
+      toast.error("Failed to fetch your bookings. Please try again later.");
     }
   };
 
@@ -33,7 +35,8 @@ export default function RoomList() {
         const res = await API.get("/rooms");
         setRooms(res.data);
       } catch (error) {
-        console.log(error);
+        console.error("Error fetching rooms:", error);
+        toast.error("Failed to fetch rooms. Please try again later.");
       } finally {
         setLoading(false);
       }
@@ -45,7 +48,7 @@ export default function RoomList() {
   const handleBook = (id) => {
     if (!token) {
       sessionStorage.setItem("redirectAfterLogin", `/users/book/${id}`);
-      alert("Please login to book a room.");
+      toast.success("Please login to book a room.");
       navigate("/login", { replace: true }); // use replace to avoid login page in history
       return;
     }

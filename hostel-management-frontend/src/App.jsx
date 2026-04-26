@@ -18,6 +18,7 @@ import UserBookings from "./components/UserBookings";
 import RoomList from "./components/RoomList";
 import BookingForm from "./components/BookingForm";
 import ComplaintForm from "./components/ComplaintForm";
+import { ToastContainer } from "react-toastify";
 import "./App.css";
 
 function App() {
@@ -48,6 +49,7 @@ function App() {
         <Route path="/users/bookings" element={<UserBookings />} />
       </Routes>
       <Footer />
+      <ToastContainer />
     </>
   );
 }

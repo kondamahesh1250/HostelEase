@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import API from "../api";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function AdminHostelInfo() {
   const [loading, setLoading] = useState(false);
@@ -19,20 +20,21 @@ export default function AdminHostelInfo() {
       setItems(res.data);
     } catch (err) {
       console.log(err);
+      toast.error("Failed to fetch items. Please try again later.");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchItems();
     setMeal("");
     setMenu("");
     setTimings("");
     setData("");
+    fetchItems();
   }, [type]);
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     let payload = { type };
     if (type === "food") {
       payload.meal = meal;
@@ -41,23 +43,29 @@ export default function AdminHostelInfo() {
     } else {
       payload.data = data;
     }
-
-    API.post("/admin/hostel-info/add", payload)
-      .then((res) => {
-        alert("Added successfully!");
-        setMeal("");
-        setMenu("");
-        setTimings("");
-        setData("");
-        fetchItems();
-      })
-      .catch((err) => console.log(err));
+    try {
+      await API.post("/admin/hostel-info/add", payload);
+      toast.success("Added successfully!");
+      setMeal("");
+      setMenu("");
+      setTimings("");
+      setData("");
+      fetchItems();
+    } catch (err) {
+      console.log(err);
+      toast.error("Failed to add item. Please try again.");
+    }
   };
 
-  const handleDelete = (id) => {
-    API.delete(`/admin/hostel-info/delete/${id}`)
-      .then(() => fetchItems())
-      .catch((err) => console.log(err));
+  const handleDelete = async (id) => {
+    try {
+      await API.delete(`/admin/hostel-info/delete/${id}`);
+      toast.success("Item deleted successfully!");
+      fetchItems();
+    } catch (err) {
+      console.log(err);
+      toast.error("Failed to delete item. Please try again.");
+    }
   };
 
   return (

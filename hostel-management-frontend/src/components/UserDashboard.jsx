@@ -25,7 +25,7 @@ export default function UserDashboard() {
             <Link className="user-link" to="/users/bookings">
               <p style={{ fontSize: "50px" }}>💳</p>
               <br />
-              My Bookings / Pay
+             My Bookings / Pay
             </Link>
           </li>
           <li>

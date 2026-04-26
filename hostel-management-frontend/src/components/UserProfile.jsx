@@ -3,6 +3,7 @@ import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
 import Loader from "./Loader";
+import { toast } from "react-toastify";
 
 const UserProfile = () => {
   const [user, setUser] = useState(null);
@@ -16,6 +17,7 @@ const UserProfile = () => {
       setLoading(false);
     } catch (error) {
       console.error("Error fetching user profile:", error);
+      toast.error("Failed to load profile. Please try again later.");
       setLoading(false);
     }
   };

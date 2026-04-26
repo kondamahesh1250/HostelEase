@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function ComplaintForm() {
   const [loading, setLoading] = useState(false);
@@ -15,6 +16,7 @@ export default function ComplaintForm() {
       setComplaints(res.data);
     } catch (err) {
       console.error("Error fetching complaints:", err);
+      toast.error("Failed to fetch complaints. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -26,7 +28,7 @@ export default function ComplaintForm() {
 
   const handleSubmit = async () => {
     if (!description.trim()) {
-      alert("Please enter a complaint description!");
+      toast.error("Please enter a complaint description!");
       return;
     }
 
@@ -35,12 +37,12 @@ export default function ComplaintForm() {
         description,
       });
 
-      alert("Complaint submitted!");
+      toast.success("Complaint submitted!");
       setDescription("");
       fetchComplaints();
     } catch (err) {
       console.error("Error submitting complaint:", err);
-      alert("Failed to submit complaint.");
+      toast.error("Failed to submit complaint.");
     }
   };
 
@@ -76,9 +78,7 @@ export default function ComplaintForm() {
             <p>Loading complaints...</p>
           </div>
         ) : complaints.length === 0 ? (
-            <p className="no-data">
-              No complaints submitted.
-            </p>
+          <p className="no-data">No complaints submitted.</p>
         ) : (
           <table className="complaint-table">
             <thead>

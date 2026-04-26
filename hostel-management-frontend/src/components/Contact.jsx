@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../App.css";
+import { toast } from "react-toastify";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -10,11 +11,11 @@ export default function Contact() {
     e.preventDefault();
 
     if (!name || !email || !message) {
-      alert("Please fill all fields");
+      toast.error("Please fill all fields");
       return;
     }
 
-    alert("Message sent successfully!");
+    toast.success("Message sent successfully!");
     setName("");
     setEmail("");
     setMessage("");

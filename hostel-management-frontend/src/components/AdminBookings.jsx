@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function AdminBookings() {
   const [loading, setLoading] = useState(false);
@@ -14,6 +15,7 @@ export default function AdminBookings() {
       setBookings(res.data);
     } catch (err) {
       console.error("Error fetching bookings:", err);
+      toast.error("Failed to fetch bookings. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -29,6 +31,7 @@ export default function AdminBookings() {
       fetchBookings();
     } catch (err) {
       console.error("Error approving booking:", err);
+      toast.error("Failed to approve booking. Please try again.");
     }
   };
 

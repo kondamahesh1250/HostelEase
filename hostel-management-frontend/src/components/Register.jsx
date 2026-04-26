@@ -4,6 +4,7 @@ import { AuthContext } from "./AuthContext";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function Register() {
   const [loading, setLoading] = useState(false);
@@ -26,16 +27,17 @@ export default function Register() {
 
   const handleRegister = async () => {
     if (!name || !email || !phone || !password) {
-      return alert("Please fill all fields!");
+      return toast.error("Please fill all fields!");
     }
 
     try {
       setLoading(true);
       await API.post("/auth/register", { name, email, phone, password });
-      alert("Registered successfully!");
+      toast.success("Registered successfully!");
       navigate("/login");
     } catch (error) {
-      alert("Registration failed! Please try again.");
+      console.error("Registration error:", error);
+      toast.error("Registration failed! Please try again.");
     }finally {
       setLoading(false);
     }

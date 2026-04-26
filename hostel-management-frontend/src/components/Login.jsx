@@ -5,6 +5,7 @@ import API from "../api";
 import "../App.css";
 import Loader from "./Loader";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function Login() {
   const [loading, setLoading] = useState(false);
@@ -25,11 +26,11 @@ export default function Login() {
   }, []);
 
   const handleLogin = async () => {
-    if (!email || !password) return alert("Please fill all fields!");
+    if (!email || !password) return toast.error("Please fill all fields!");
     try {
       setLoading(true);
       const res = await API.post("/auth/login", { email, password });
-      if (!res.data) return alert("Invalid credentials");
+      if (!res.data) return toast.error("Invalid credentials");
       login(res.data.token, res.data.role);
 
       // Get redirect path
@@ -40,15 +41,16 @@ export default function Login() {
           sessionStorage.removeItem("redirectAfterLogin");
           return navigate(redirectPath, { replace: true });
         } else {
+          toast.success("Logged in successfully!");
           return navigate("/users", { replace: true });
         }
       } else if (res.data.role === "ADMIN") {
+        toast.success("Logged in successfully!");
         return navigate("/admin", { replace: true });
       }
-
-      alert("Logged in successfully!");
     } catch (err) {
-      alert("Login failed. Please check your credentials.");
+      console.error("Login error:", err);
+      toast.error("Login failed. Please check your credentials.");
     } finally {
       setLoading(false);
     }

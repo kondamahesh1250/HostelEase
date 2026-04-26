@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function UserBookings() {
   const [loading, setLoading] = useState(false);
@@ -14,6 +15,7 @@ export default function UserBookings() {
       setBookings(res.data);
     } catch (error) {
       console.error("Error fetching bookings:", error);
+      toast.error("Failed to fetch bookings. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -26,11 +28,11 @@ export default function UserBookings() {
   const payBooking = async (id) => {
     try {
       await API.put(`/bookings/pay/${id}`);
-      alert("Payment successful!");
+      toast.success("Payment successful!");
       fetchBookings();
     } catch (error) {
       console.error("Error processing payment:", error);
-      alert("Payment failed. Please try again.");
+      toast.error("Payment failed. Please try again.");
     }
   };
 

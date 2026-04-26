@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function AdminComplaints() {
   const [loading, setLoading] = useState(false);
@@ -14,6 +15,7 @@ export default function AdminComplaints() {
       setComplaints(res.data);
     } catch (err) {
       console.error("Error fetching complaints:", err);
+      toast.error("Failed to fetch complaints. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -29,6 +31,7 @@ export default function AdminComplaints() {
       fetchComplaints();
     } catch (err) {
       console.error("Error resolving complaint:", err);
+      toast.error("Failed to resolve complaint. Please try again.");
     }
   };
 

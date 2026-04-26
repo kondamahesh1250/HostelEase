@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import API from "../api";
 import "../App.css";
 import { ClipLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 export default function AdminRooms() {
   const [loading, setLoading] = useState(true);
@@ -27,6 +28,7 @@ export default function AdminRooms() {
       setRooms(res.data);
     } catch (err) {
       console.log(err);
+      toast.error("Failed to fetch rooms. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -38,7 +40,7 @@ export default function AdminRooms() {
 
   const addRoom = async () => {
     if (!roomNo || fee <= 0 || capacity <= 0)
-      return alert("Please fill valid details");
+      return toast.error("Please fill valid details");
     try {
       await API.post("/admin/rooms/add", {
         roomNo,
@@ -57,9 +59,10 @@ export default function AdminRooms() {
       setType("");
       setFloor("");
       setFee(0);
-      alert("Room added successfully!");
+      toast.success("Room added successfully!");
     } catch (err) {
-      alert("Failed to add room. Please try again.");
+      console.log(err);
+      toast.error("Failed to add room. Please try again.");
     }
   };
 
@@ -68,9 +71,10 @@ export default function AdminRooms() {
       try {
         await API.delete(`/admin/rooms/delete/${id}`);
         fetchRooms();
-        alert("Room deleted successfully!");
+        toast.success("Room deleted successfully!");
       } catch (err) {
-        alert("Failed to delete room. Please try again.");
+        console.log(err);
+        toast.error("Failed to delete room. Please try again.");
       }
     }
   };
@@ -91,9 +95,8 @@ export default function AdminRooms() {
 
   const saveEdit = async (id) => {
     if (!editRoomNo || editCapacity <= 0 || editFee <= 0)
-      return alert("Enter valid details");
+      return toast.error("Please fill valid details");
     try {
-      setLoading(true);
       await API.put(`/admin/rooms/update/${id}`, {
         roomNo: editRoomNo,
         capacity: editCapacity,
@@ -103,12 +106,11 @@ export default function AdminRooms() {
         roomImage: editRoomImage,
       });
       setEditingRoomId(null);
-      alert("Room updated successfully!");
+      toast.success("Room updated successfully!");
       fetchRooms();
     } catch (err) {
-      alert("Failed to update room. Please try again.");
-    } finally {
-      setLoading(false);
+      console.log(err);
+      toast.error("Failed to update room. Please try again.");
     }
   };
 

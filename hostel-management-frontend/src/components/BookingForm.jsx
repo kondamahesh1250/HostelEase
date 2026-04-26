@@ -4,12 +4,13 @@ import API from "../api";
 import "../App.css";
 import { AuthContext } from "./AuthContext";
 import Loader from "./Loader";
+import { toast } from "react-toastify";
 
 export default function BookingForm() {
   const [loading, setLoading] = useState(false);
   const { id } = useParams();
-  const navigate = useNavigate();
   const { token } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const [room, setRoom] = useState(null);
   const [duration, setDuration] = useState(1);
@@ -33,6 +34,7 @@ export default function BookingForm() {
         setAmount(res.data.feePerMonth);
       } catch (error) {
         console.error("Error fetching room details:", error);
+        toast.error("Failed to load room details. Please try again later.");
       } finally {
         setLoading(false);
       }
@@ -63,8 +65,8 @@ export default function BookingForm() {
   }, [room, duration]);
 
   const handleBook = async () => {
-    if (!duration || duration <= 0) return alert("Select valid duration");
-    if (!startDate || !endDate) return alert("Invalid start or end date");
+    if (!duration || duration <= 0) return toast.error("Select valid duration");
+    if (!startDate || !endDate) return toast.error("Invalid start or end date");
 
     try {
       await API.post("/bookings/apply", {
@@ -75,11 +77,11 @@ export default function BookingForm() {
         endDate,
       });
 
-      alert("Booking request sent! Waiting for admin approval.");
+      toast.success("Booking request sent! Waiting for admin approval.");
       navigate("/rooms");
     } catch (error) {
       console.error("Error submitting booking request:", error);
-      alert("Failed to submit booking request.");
+      toast.error("Failed to submit booking request.");
     }
   };
 
